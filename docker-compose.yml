@@ -1,0 +1,32 @@
+version: '3.3'
+
+services:
+  unifi-api:
+    image: mi_api_unifi-unifi-api:latest 
+    container_name: unifi_script_api
+    ports:
+      - "5000:5000" 
+    environment:
+      UFP_ADDRESS: "${UFP_ADDRESS}"
+      UFP_PORT: "${UFP_PORT}"
+      UFP_USERNAME: "${UFP_USERNAME}"
+      UFP_PASSWORD: "${UFP_PASSWORD}"
+      UFP_SSL_VERIFY: "${UFP_SSL_VERIFY}"
+      WEB_PASSWORD: "${WEB_PASSWORD}"
+      FLASK_APP: "main.py"
+      DATABASE_URL: "postgresql://postgres:postgres@db:5432/mydatabase"
+    depends_on:
+      - db
+  db:
+    image: postgres:15
+    ports:
+      - "5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: mydatabase
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+volumes:
+  db_data:
