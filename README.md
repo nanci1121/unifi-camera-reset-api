@@ -53,7 +53,9 @@ docker-compose up --build -d
 
 5. **Accede a la web:**
 
-Abre tu navegador en [http://localhost:5000](http://localhost:5000)
+Abre tu navegador en `http://<IP_DEL_SERVIDOR>:5000` (ejemplo: `http://192.168.1.100:5000`)
+
+Si accedes desde el mismo servidor, usa: [http://localhost:5000](http://localhost:5000)
 
 6. **Login:**
 
