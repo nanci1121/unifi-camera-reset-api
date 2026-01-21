@@ -1,6 +1,7 @@
 # Archivos sensibles
 .env
 *.env
+NOTAS_PRIVADAS.md
 
 # Docker
 mi_api_unifi.tar
